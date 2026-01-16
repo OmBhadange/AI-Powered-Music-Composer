@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Music Composer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🎵</span>
+                <h1>AI Music Composer</h1>
+            </div>
+            <p class="tagline">Generate Original Music with Deep Learning</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Music Generator Card -->
+            <div class="generator-card">
+                <h2 class="section-title">Create Your Music</h2>
+                <p class="section-subtitle">Select mood, genre, and parameters to generate unique compositions</p>
+
+                <!-- Form -->
+                <form id="musicForm" class="music-form">
+                    <!-- Mood Selection -->
+                    <div class="form-group">
+                        <label class="form-label">Mood</label>
+                        <div class="option-grid">
+                            <button type="button" class="option-btn active" data-mood="happy">
+                                <span class="emoji">😊</span>
+                                <span>Happy</span>
+                            </button>
+                            <button type="button" class="option-btn" data-mood="sad">
+                                <span class="emoji">😢</span>
+                                <span>Sad</span>
+                            </button>
+                            <button type="button" class="option-btn" data-mood="energetic">
+                                <span class="emoji">⚡</span>
+                                <span>Energetic</span>
+                            </button>
+                            <button type="button" class="option-btn" data-mood="calm">
+                                <span class="emoji">🧘</span>
+                                <span>Calm</span>
+                            </button>
+                            <button type="button" class="option-btn" data-mood="mysterious">
+                                <span class="emoji">🔮</span>
+                                <span>Mysterious</span>
+                            </button>
+                            <button type="button" class="option-btn" data-mood="romantic">
+                                <span class="emoji">💕</span>
+                                <span>Romantic</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Genre Selection -->
+                    <div class="form-group">
+                        <label class="form-label">Genre</label>
+                        <div class="option-grid">
+                            <button type="button" class="option-btn active" data-genre="classical">
+                                <span class="emoji">🎻</span>
+                                <span>Classical</span>
+                            </button>
+                            <button type="button" class="option-btn" data-genre="electronic">
+                                <span class="emoji">🎹</span>
+                                <span>Electronic</span>
+                            </button>
+                            <button type="button" class="option-btn" data-genre="jazz">
+                                <span class="emoji">🎷</span>
+                                <span>Jazz</span>
+                            </button>
+                            <button type="button" class="option-btn" data-genre="ambient">
+                                <span class="emoji">🌊</span>
+                                <span>Ambient</span>
+                            </button>
+                            <button type="button" class="option-btn" data-genre="rock">
+                                <span class="emoji">🎸</span>
+                                <span>Rock</span>
+                            </button>
+                            <button type="button" class="option-btn" data-genre="cinematic">
+                                <span class="emoji">🎬</span>
+                                <span>Cinematic</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Parameters -->
+                    <div class="params-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="tempo">Tempo (BPM)</label>
+                            <input type="number" id="tempo" class="form-input" min="40" max="200" value="120"
+                                placeholder="120">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="duration">Duration (notes)</label>
+                            <input type="number" id="duration" class="form-input" min="10" max="500" value="100"
+                                placeholder="100">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="temperature">Creativity</label>
+                            <input type="range" id="temperature" class="form-range" min="0.5" max="2.0" step="0.1"
+                                value="1.0">
+                            <span class="range-value" id="temperatureValue">1.0</span>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button type="submit" class="btn-generate" id="generateBtn">
+                        <span class="btn-icon">✨</span>
+                        <span class="btn-text">Generate Music</span>
+                    </button>
+                </form>
+
+                <!-- Loading State -->
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Generating your music...</p>
+                </div>
+
+                <!-- Error Message -->
+                <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+                <!-- Result Card -->
+                <div class="result-card" id="resultCard" style="display: none;">
+                    <h3 class="result-title">🎼 Music Generated!</h3>
+                    <div class="result-info">
+                        <div class="info-item">
+                            <span class="info-label">Mood:</span>
+                            <span class="info-value" id="resultMood"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Genre:</span>
+                            <span class="info-value" id="resultGenre"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Tempo:</span>
+                            <span class="info-value" id="resultTempo"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Notes:</span>
+                            <span class="info-value" id="resultNotes"></span>
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn-download" id="downloadBtn">
+                            <span>⬇️ Download MIDI</span>
+                        </button>
+                        <button class="btn-secondary" id="generateNewBtn">
+                            <span>🔄 Generate New</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🧠</div>
+                    <h3>LSTM Neural Network</h3>
+                    <p>Deep learning model with 256 hidden units generates musical sequences</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎼</div>
+                    <h3>Multi-Track MIDI</h3>
+                    <p>Creates melody and harmony tracks with genre-specific instruments</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Mood-Based Generation</h3>
+                    <p>Uses musical scales and tempos appropriate for each mood</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Built with PyTorch, FastAPI, and LSTM Neural Networks</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
